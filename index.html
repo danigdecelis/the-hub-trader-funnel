@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>De Manual a Algoritmico | The Hub Trader</title>
+  <meta name="description" content="Descarga gratis la guia con los 5 pasos para automatizar tu primera estrategia de trading sin saber programar. The Hub Trader.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:      #F1EBE8;
+      --navy:       #0D1B2B;
+      --navy-mid:   #1a2f45;
+      --body-text:  #4a5568;
+      --muted:      #8a9ab0;
+      --light-bg:   #F2F5F7;
+      --white:      #FFFFFF;
+      --border:     #e2e8f0;
+      --accent:     #c8a96e;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: var(--navy);
+      background: var(--cream);
+      line-height: 1.6;
+      font-size: 16px;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(241, 235, 232, 0.97);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(13, 27, 43, 0.08);
+      padding: 0 24px;
+    }
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+    .nav-logo { height: 36px; object-fit: contain; }
+    .nav-logo-text {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.3px;
+      text-decoration: none;
+    }
+    .nav-cta {
+      background: var(--navy);
+      color: var(--white);
+      padding: 10px 24px;
+      border-radius: 5px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--navy-mid); }
+
+    /* HERO */
+    .hero {
+      background: var(--cream);
+      padding: 130px 24px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 45%;
+      height: 100%;
+      background: var(--navy);
+      clip-path: polygon(15% 0, 100% 0, 100% 100%, 0% 100%);
+      opacity: 0.04;
+    }
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 64px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--navy);
+      color: var(--white);
+      font-family: 'Poppins', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 3px;
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--navy);
+      margin-bottom: 12px;
+      letter-spacing: -1px;
+    }
+    .hero h1 em {
+      font-style: normal;
+      position: relative;
+    }
+    .hero h1 em::after {
+      content: '';
+      position: absolute;
+      bottom: 2px; left: 0; right: 0;
+      height: 3px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+    .hero-sub {
+      font-size: 17px;
+      color: var(--body-text);
+      line-height: 1.7;
+      margin-bottom: 32px;
+      font-weight: 400;
+    }
+    .hero-points {
+      list-style: none;
+      margin-bottom: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .hero-points li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 15px;
+      color: var(--navy-mid);
+      font-weight: 500;
+    }
+    .hero-points li .check {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* FORM CARD */
+    .form-card {
+      background: var(--white);
+      border-radius: 8px;
+      padding: 40px 36px;
+      box-shadow: 0 24px 64px rgba(13, 27, 43, 0.14);
+    }
+    .form-card-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .form-card h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+      letter-spacing: -0.3px;
+      line-height: 1.25;
+    }
+    .form-card p {
+      font-size: 14px;
+      color: var(--body-text);
+      margin-bottom: 24px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .form-input {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 5px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+      color: var(--navy);
+      background: var(--light-bg);
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+    .form-input:focus {
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(13, 27, 43, 0.08);
+      background: white;
+    }
+    .form-input::placeholder { color: var(--muted); }
+    select.form-input { cursor: pointer; }
+    .btn-main {
+      width: 100%;
+      background: var(--navy);
+      color: var(--white);
+      border: none;
+      border-radius: 5px;
+      padding: 16px 32px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      letter-spacing: -0.2px;
+    }
+    .btn-main:hover { background: var(--navy-mid); transform: translateY(-1px); }
+    .form-privacy {
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 14px;
+      line-height: 1.5;
+    }
+
+    /* PARTNERS BAR */
+    .partners-bar {
+      background: var(--navy);
+      padding: 36px 24px;
+    }
+    .partners-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .partners-label {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 24px;
+    }
+    .partners-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 12px 32px;
+    }
+    .partner-chip {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.65);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    /* SECTIONS */
+    .section { padding: 80px 24px; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+      display: block;
+    }
+    .section-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(26px, 3.5vw, 40px);
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.15;
+      letter-spacing: -0.8px;
+      margin-bottom: 20px;
+    }
+    .section-body {
+      font-size: 17px;
+      color: var(--body-text);
+      line-height: 1.75;
+      max-width: 640px;
+    }
+
+    /* PROBLEMS */
+    .problems-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 48px;
+    }
+    .problem-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 32px 28px;
+    }
+    .problem-card .icon {
+      font-size: 28px;
+      margin-bottom: 18px;
+      display: block;
+    }
+    .problem-card h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+    .problem-card p {
+      font-size: 14px;
+      color: var(--body-text);
+      line-height: 1.65;
+    }
+
+    /* SOLUTION */
+    .solution { background: var(--navy); }
+    .solution-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+    .solution .section-label { color: var(--accent); }
+    .solution .section-title { color: var(--white); }
+    .solution .section-body { color: rgba(255,255,255,0.7); }
+    .solution-visual {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 8px;
+      padding: 36px;
+    }
+    .guide-preview {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .guide-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .guide-step:last-child { border-bottom: none; }
+    .step-num {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--accent);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1.5px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .step-text { font-size: 14px; color: rgba(255,255,255,0.85); line-height: 1.4; }
+    .step-text strong { display: block; font-weight: 600; margin-bottom: 2px; }
+    .preview-footer {
+      margin-top: 20px;
+      background: rgba(200, 169, 110, 0.12);
+      border: 1px solid rgba(200, 169, 110, 0.25);
+      border-radius: 5px;
+      padding: 12px 16px;
+      font-size: 13px;
+      color: var(--accent);
+      font-weight: 600;
+      text-align: center;
+    }
+    .solution-cta {
+      display: inline-block;
+      margin-top: 32px;
+      background: var(--white);
+      color: var(--navy);
+      padding: 15px 32px;
+      border-radius: 5px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .solution-cta:hover { background: var(--cream); transform: translateY(-1px); }
+
+    /* INSIDE STATS */
+    .inside { background: var(--light-bg); }
+    .inside-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-top: 48px;
+    }
+    .inside-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 28px 24px;
+      text-align: center;
+    }
+    .inside-item .num {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 42px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+    .inside-item h4 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .inside-item p { font-size: 13px; color: var(--body-text); line-height: 1.5; }
+
+    /* AUTHORITY */
+    .authority-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 36px;
+    }
+    .stat-box {
+      background: var(--navy);
+      border-radius: 8px;
+      padding: 24px 20px;
+      color: white;
+    }
+    .stat-box .num {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .stat-box .lbl { font-size: 12px; color: rgba(255,255,255,0.65); line-height: 1.4; font-weight: 400; }
+    .authority-card {
+      background: var(--white);
+      border-radius: 8px;
+      padding: 40px;
+      box-shadow: 0 8px 32px rgba(13, 27, 43, 0.08);
+      border: 1px solid var(--border);
+    }
+    .founder-initials {
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 24px;
+      font-weight: 800;
+      margin: 0 auto 20px;
+    }
+    .founder-name {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--navy);
+      text-align: center;
+      margin-bottom: 4px;
+    }
+    .founder-title {
+      font-size: 13px;
+      color: var(--accent);
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .founder-bio {
+      font-size: 14px;
+      color: var(--body-text);
+      line-height: 1.7;
+      text-align: center;
+    }
+    .cred-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+    .cred-badge {
+      background: var(--light-bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--navy-mid);
+    }
+
+    /* FINAL CTA */
+    .final-cta {
+      background: var(--navy);
+      padding: 80px 24px;
+      text-align: center;
+    }
+    .final-cta h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -0.8px;
+      margin-bottom: 14px;
+    }
+    .final-cta p {
+      font-size: 17px;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 36px;
+    }
+    .cta-form {
+      display: flex;
+      gap: 12px;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    .cta-input {
+      flex: 1;
+      padding: 15px 20px;
+      border-radius: 5px;
+      border: 1.5px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.1);
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+      color: var(--white);
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .cta-input::placeholder { color: rgba(255,255,255,0.5); }
+    .cta-input:focus { border-color: white; background: rgba(255,255,255,0.18); }
+    .btn-cta {
+      background: var(--white);
+      color: var(--navy);
+      border: none;
+      border-radius: 5px;
+      padding: 15px 28px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-cta:hover { background: var(--cream); transform: translateY(-1px); }
+    .cta-note { margin-top: 14px; font-size: 13px; color: rgba(255,255,255,0.5); }
+
+    /* FOOTER */
+    footer {
+      background: var(--cream);
+      border-top: 1px solid rgba(13,27,43,0.08);
+      padding: 32px 24px;
+    }
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-brand {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a {
+      font-size: 13px;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--navy); }
+    .footer-copy {
+      font-size: 12px;
+      color: var(--muted);
+      width: 100%;
+      text-align: center;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      margin-top: 12px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .hero-inner, .solution-inner, .authority-inner { grid-template-columns: 1fr; gap: 40px; }
+      .problems-grid { grid-template-columns: 1fr; }
+      .inside-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero { padding-top: 110px; }
+      .cta-form { flex-direction: column; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 600px) {
+      .inside-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .nav-cta { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <img src="https://lwfiles.mycourse.app/67c84c2153c4274dba624c25-public/47a43bb0a6b1311740ed9aa84a8f0561.png" class="nav-logo" alt="The Hub Trader">
+    <a href="#descargar" class="nav-cta">Descarga la Guia Gratis</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge">Recurso Gratuito 2026</div>
+      <h1>Deja de operar<br>con intuicion.<br>Automatiza tu<br><em>primera estrategia</em>.</h1>
+      <p class="hero-sub">
+        Descarga la guia gratuita con los 5 pasos para pasar del trading manual al algoritmico, sin necesidad de saber programar ni tener experiencia tecnica previa.
+      </p>
+      <ul class="hero-points">
+        <li><span class="check">✓</span>5 pasos claros, ordenados y accionables desde el dia 1</li>
+        <li><span class="check">✓</span>Disenado para traders de LATAM sin experiencia en codigo</li>
+        <li><span class="check">✓</span>Las herramientas que usa Lautaro Rodriguez en su operativa diaria</li>
+        <li><span class="check">✓</span>Acceso inmediato, sin costo, sin compromiso</li>
+      </ul>
+    </div>
+
+    <div id="descargar" class="form-card">
+      <p class="form-card-label">Acceso gratuito</p>
+      <h2>Descarga la Guia Ahora</h2>
+      <p>Completa tus datos y recibis el recurso al instante en tu email.</p>
+      <form onsubmit="handleSubmit(event)">
+        <div class="form-group">
+          <input class="form-input" type="text" name="nombre" placeholder="Nombre y apellido" required>
+          <input class="form-input" type="email" name="email" placeholder="Tu email" required>
+          <input class="form-input" type="text" name="pais" placeholder="Tu pais (ej. Argentina, Mexico...)">
+          <select class="form-input" name="experiencia">
+            <option value="" disabled selected>Nivel de experiencia en trading</option>
+            <option value="principiante">Principiante (menos de 1 ano)</option>
+            <option value="intermedio">Intermedio (1 a 3 anos)</option>
+            <option value="avanzado">Avanzado (mas de 3 anos)</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-main">Quiero la Guia Gratis &rarr;</button>
+      </form>
+      <p class="form-privacy">
+        Sin spam. Tus datos estan protegidos.<br>
+        Al registrarte aceptas recibir contenido de The Hub Trader.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNERS BAR -->
+<div class="partners-bar">
+  <div class="partners-inner">
+    <p class="partners-label">Avalado por lideres del sector</p>
+    <div class="partners-grid">
+      <span class="partner-chip">TradingView</span>
+      <span class="partner-chip">Binance</span>
+      <span class="partner-chip">Rankia</span>
+      <span class="partner-chip">UTN</span>
+      <span class="partner-chip">ITBA</span>
+      <span class="partner-chip">UADE</span>
+      <span class="partner-chip">UCES</span>
+      <span class="partner-chip">Torcuato Di Tella</span>
+    </div>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<section class="section" style="background: var(--cream);">
+  <div class="section-inner">
+    <span class="section-label">El problema</span>
+    <h2 class="section-title">El trader manual tiene un techo.<br>Y ya lo estas sintiendo.</h2>
+    <p class="section-body">
+      Operar con intuicion funciona hasta cierto punto. Pero cuando los mercados se mueven rapido, las emociones toman el control, los errores se repiten y el tiempo disponible nunca alcanza. El trading algoritmico no es el futuro: es lo que los traders mas rentables ya estan usando hoy.
+    </p>
+    <div class="problems-grid">
+      <div class="problem-card">
+        <span class="icon">📉</span>
+        <h3>Las emociones te cuestan dinero</h3>
+        <p>El miedo, la euforia y la impaciencia son los mayores enemigos del trader. Un sistema algoritmico ejecuta la estrategia sin emociones, con disciplina absoluta, siempre.</p>
+      </div>
+      <div class="problem-card">
+        <span class="icon">⏰</span>
+        <h3>No tenes tiempo para estar delante de la pantalla</h3>
+        <p>El trading manual exige presencia constante. El algoritmico trabaja mientras vos dormis, trabajas o haces cualquier otra cosa. El sistema opera por vos.</p>
+      </div>
+      <div class="problem-card">
+        <span class="icon">🔁</span>
+        <h3>Los mismos errores una y otra vez</h3>
+        <p>Sin un sistema que te obligue a seguir las reglas, la disciplina falla. El backtesting y la automatizacion eliminan la posibilidad de saltarse el plan en un momento de presion.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section class="section solution">
+  <div class="solution-inner">
+    <div>
+      <span class="section-label">La guia</span>
+      <h2 class="section-title">5 pasos para automatizar tu primera estrategia</h2>
+      <p class="section-body">
+        No necesitas saber programar. No necesitas un servidor dedicado. No necesitas anos de experiencia tecnica. Esta guia te muestra exactamente el proceso que Lautaro Rodriguez usa con sus alumnos para pasar del trading manual al algoritmico en el menor tiempo posible.
+      </p>
+      <p class="section-body" style="margin-top:16px; color: rgba(255,255,255,0.6);">
+        Desde elegir el mercado y la plataforma correcta hasta hacer el primer backtest y lanzar tu sistema en vivo. Paso a paso, sin saltearse nada.
+      </p>
+      <a href="#descargar" class="solution-cta">Descarga la guia gratis &rarr;</a>
+    </div>
+    <div class="solution-visual">
+      <div style="font-size:11px; font-weight:700; color:var(--accent); letter-spacing:2px; text-transform:uppercase; margin-bottom:20px;">Vista previa del contenido</div>
+      <div class="guide-preview">
+        <div class="guide-step">
+          <div class="step-num">1</div>
+          <div class="step-text"><strong>Elegir el mercado y la plataforma correcta</strong>TradingView, MetaTrader o StrategyQuant: cual usar segun tu perfil</div>
+        </div>
+        <div class="guide-step">
+          <div class="step-num">2</div>
+          <div class="step-text"><strong>Definir tu estrategia base</strong>Como convertir tu logica de trading manual en reglas programables</div>
+        </div>
+        <div class="guide-step">
+          <div class="step-num">3</div>
+          <div class="step-text"><strong>Hacer el primer backtest</strong>Validar la estrategia con datos historicos antes de arriesgar capital real</div>
+        </div>
+        <div class="guide-step">
+          <div class="step-num">4</div>
+          <div class="step-text"><strong>Optimizar y gestionar el riesgo</strong>Parametros clave para proteger el capital y maximizar la consistencia</div>
+        </div>
+        <div class="guide-step">
+          <div class="step-num">5</div>
+          <div class="step-text"><strong>Lanzar en modo live o paper trading</strong>El proceso para activar el sistema sin cometer errores de principiante</div>
+        </div>
+      </div>
+      <div class="preview-footer">Guia completa incluida en la descarga gratuita</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT'S INSIDE -->
+<section class="section inside">
+  <div class="section-inner">
+    <span class="section-label">Que incluye</span>
+    <h2 class="section-title">Un recurso para usar esta semana,<br>no para guardar en una carpeta</h2>
+    <div class="inside-grid">
+      <div class="inside-item">
+        <div class="num">5</div>
+        <h4>Pasos accionables</h4>
+        <p>De la teoria a la ejecucion. Cada paso tiene instrucciones concretas y herramientas especificas.</p>
+      </div>
+      <div class="inside-item">
+        <div class="num">3</div>
+        <h4>Plataformas cubiertas</h4>
+        <p>TradingView, Python y StrategyQuant. Las mismas herramientas del curso mas visto en espanol.</p>
+      </div>
+      <div class="inside-item">
+        <div class="num">0</div>
+        <h4>Conocimientos de codigo necesarios</h4>
+        <p>Disenado especificamente para traders sin background tecnico que quieren automatizar.</p>
+      </div>
+      <div class="inside-item">
+        <div class="num">20'</div>
+        <h4>De lectura para completarlo</h4>
+        <p>Sintetico, directo y practico. Al terminar de leerlo ya sabes cual es tu proximo paso concreto.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AUTHORITY -->
+<section class="section" style="background: var(--cream);">
+  <div class="authority-inner">
+    <div>
+      <span class="section-label">El autor</span>
+      <h2 class="section-title">La referencia del trading algoritmico en LATAM</h2>
+      <p class="section-body">
+        Lautaro Rodriguez es Country Manager de TradingView Argentina, profesor en la UTN, speaker en Rankia y Labitconf, y co-creador del curso de trading algoritmico mas visto en espanol. Ha desarrollado mas de 1,500 sistemas de trading y formado a mas de 200,000 personas a traves de sus colaboraciones con Binance y otras instituciones.
+      </p>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="num">200K+</div>
+          <div class="lbl">Personas formadas a traves de Binance</div>
+        </div>
+        <div class="stat-box">
+          <div class="num">140K+</div>
+          <div class="lbl">Alumnos del curso mas visto en espanol</div>
+        </div>
+        <div class="stat-box">
+          <div class="num">1.500+</div>
+          <div class="lbl">Sistemas de trading desarrollados</div>
+        </div>
+        <div class="stat-box">
+          <div class="num">700+</div>
+          <div class="lbl">Traders activos en la comunidad</div>
+        </div>
+      </div>
+    </div>
+    <div class="authority-card">
+      <div class="founder-initials">LR</div>
+      <div class="founder-name">Lautaro Rodriguez</div>
+      <div class="founder-title">Fundador, The Hub Trader</div>
+      <p class="founder-bio">
+        Experto en trading algoritmico y cuantitativo. Country Manager de TradingView Argentina, profesor en UTN, ITBA, UADE y UCES. Speaker en Rankia CryptoDay 2026 y Labitconf. Co-creador del curso de trading algoritmico mas visto en el mundo hispanohablante.
+      </p>
+      <div class="cred-row">
+        <span class="cred-badge">TradingView Country Manager</span>
+        <span class="cred-badge">Profesor UTN</span>
+        <span class="cred-badge">Binance LATAM</span>
+        <span class="cred-badge">Rankia Speaker</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <h2>Descarga la guia gratis ahora</h2>
+  <p>Sin costo. Sin compromiso. Solo el primer paso claro hacia el trading algoritmico.</p>
+  <form class="cta-form" onsubmit="handleSubmit(event)">
+    <input class="cta-input" type="email" name="email_footer" placeholder="Tu email" required>
+    <button type="submit" class="btn-cta">Descargar &rarr;</button>
+  </form>
+  <p class="cta-note">Recibis la guia en tu correo de forma inmediata. Sin spam.</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">The Hub Trader</div>
+    <div class="footer-links">
+      <a href="https://www.thehubtrader.com" target="_blank">Sitio web</a>
+      <a href="https://www.instagram.com/thehubtrader/" target="_blank">Instagram</a>
+      <a href="https://go.thehubtrader.com/comunidad" target="_blank">Comunidad WhatsApp</a>
+    </div>
+  </div>
+  <div class="footer-copy">
+    &copy; 2026 The Hub Trader. Todos los derechos reservados.
+  </div>
+</footer>
+
+<script>
+  function handleSubmit(e) {
+    e.preventDefault();
+    const form = e.target;
+    const btn = form.querySelector('button[type="submit"]');
+    btn.textContent = 'Enviando...';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.textContent = 'Guia enviada!';
+      btn.style.background = '#0D1B2B';
+      btn.style.color = 'white';
+      form.reset();
+    }, 1200);
+  }
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+
+</body>
+</html>
