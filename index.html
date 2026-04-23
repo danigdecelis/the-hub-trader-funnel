@@ -250,8 +250,9 @@
 
     /* PARTNERS BAR */
     .partners-bar {
-      background: var(--navy);
-      padding: 36px 24px;
+      background: var(--cream);
+      padding: 48px 24px;
+      border-bottom: 1px solid rgba(13,27,43,0.08);
     }
     .partners-inner {
       max-width: 1100px;
@@ -263,23 +264,114 @@
       font-weight: 700;
       letter-spacing: 3px;
       text-transform: uppercase;
-      color: rgba(255,255,255,0.4);
-      margin-bottom: 24px;
+      color: var(--muted);
+      margin-bottom: 32px;
     }
     .partners-grid {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       align-items: center;
-      gap: 12px 32px;
+      gap: 20px 48px;
     }
-    .partner-chip {
+    .partner-logo {
+      height: 30px;
+      object-fit: contain;
+      opacity: 0.75;
+      transition: opacity 0.2s;
+    }
+    .partner-logo:hover { opacity: 1; }
+    .partner-logo.tall { height: 40px; }
+
+    /* COURSES SECTION */
+    .courses-section { background: var(--white); }
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 48px;
+    }
+    .course-card {
+      background: var(--light-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      position: relative;
+    }
+    .course-card-header {
+      background: var(--navy);
+      padding: 32px 24px;
+      text-align: center;
+      min-height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .course-platform-label {
       font-family: 'Montserrat', sans-serif;
-      font-size: 13px;
-      font-weight: 700;
-      color: rgba(255,255,255,0.65);
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--white);
       letter-spacing: 0.5px;
+    }
+    .course-card-body {
+      padding: 28px 24px;
+    }
+    .course-tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
       text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+      display: block;
+    }
+    .course-card h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+    .course-card p {
+      font-size: 13px;
+      color: var(--body-text);
+      line-height: 1.65;
+      margin-bottom: 20px;
+    }
+    .course-featured { border: 2px solid var(--accent); }
+    .course-featured-badge {
+      position: absolute;
+      top: 12px; right: 12px;
+      background: var(--accent);
+      color: var(--navy);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+    .course-link {
+      display: block;
+      text-align: center;
+      background: var(--navy);
+      color: white;
+      padding: 10px 16px;
+      border-radius: 5px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .course-link:hover { background: var(--navy-mid); }
+    .courses-note {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 14px;
+      color: var(--muted);
     }
 
     /* SECTIONS */
@@ -635,7 +727,7 @@
     /* RESPONSIVE */
     @media (max-width: 900px) {
       .hero-inner, .solution-inner, .authority-inner { grid-template-columns: 1fr; gap: 40px; }
-      .problems-grid { grid-template-columns: 1fr; }
+      .problems-grid, .courses-grid { grid-template-columns: 1fr; }
       .inside-grid { grid-template-columns: repeat(2, 1fr); }
       .hero { padding-top: 110px; }
       .cta-form { flex-direction: column; }
@@ -645,6 +737,9 @@
       .inside-grid { grid-template-columns: 1fr; }
       .stats-grid { grid-template-columns: 1fr 1fr; }
       .nav-cta { display: none; }
+      .partners-grid { gap: 16px 32px; }
+      .partner-logo { height: 22px; }
+      .partner-logo.tall { height: 30px; }
     }
   </style>
 </head>
@@ -706,14 +801,11 @@
   <div class="partners-inner">
     <p class="partners-label">Avalado por lideres del sector</p>
     <div class="partners-grid">
-      <span class="partner-chip">TradingView</span>
-      <span class="partner-chip">Binance</span>
-      <span class="partner-chip">Rankia</span>
-      <span class="partner-chip">UTN</span>
-      <span class="partner-chip">ITBA</span>
-      <span class="partner-chip">UADE</span>
-      <span class="partner-chip">UCES</span>
-      <span class="partner-chip">Torcuato Di Tella</span>
+      <img class="partner-logo" src="https://lwfiles.mycourse.app/67c84c2153c4274dba624c25-public/a8c19b6c5e36750adc85e9bec00b0369.png" alt="TradingView">
+      <img class="partner-logo" src="https://lwfiles.mycourse.app/67c84c2153c4274dba624c25-public/015db9513a966f0c05c2a89895efc7d9.png" alt="Binance">
+      <img class="partner-logo" src="https://lwfiles.mycourse.app/67c84c2153c4274dba624c25-public/771c59b38dae8e3c791307b0fd2d57aa.png" alt="Rankia">
+      <img class="partner-logo" src="https://lwfiles.mycourse.app/67c84c2153c4274dba624c25-public/497c6c6b7394b5a828e880123cac7f6d.png" alt="LABITCONF">
+      <img class="partner-logo tall" src="https://lwfiles.mycourse.app/67c84c2153c4274dba624c25-public/62a1dcd6c011694c28e86385176392d7.png" alt="Fundacion Blockchain Argentina">
     </div>
   </div>
 </div>
@@ -816,6 +908,60 @@
         <p>Sintetico, directo y practico. Al terminar de leerlo ya sabes cual es tu proximo paso concreto.</p>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section class="section courses-section">
+  <div class="section-inner">
+    <span class="section-label">Formacion disponible</span>
+    <h2 class="section-title">Los cursos ya existen.<br>Lo que falta es el sistema que los vende.</h2>
+    <p class="section-body">
+      The Hub Trader tiene formacion de primer nivel con tres cursos completos. El problema no es el producto, es la infraestructura que convierte visitantes en alumnos de forma predecible.
+    </p>
+    <div class="courses-grid">
+
+      <div class="course-card">
+        <div class="course-card-header">
+          <div class="course-platform-label">TradingView + Pine Script</div>
+        </div>
+        <div class="course-card-body">
+          <span class="course-tag">Plataforma</span>
+          <h3>Curso de Trading Algoritmico con TradingView</h3>
+          <p>Aprende a crear tus propios indicadores, automatizar estrategias y tomar decisiones basadas en datos reales con Pine Script.</p>
+          <a href="https://www.thehubtrader.com/cursos" target="_blank" class="course-link">Ver curso &rarr;</a>
+        </div>
+      </div>
+
+      <div class="course-card course-featured">
+        <div class="course-featured-badge">Mas popular</div>
+        <div class="course-card-header">
+          <div class="course-platform-label">StrategyQuant</div>
+        </div>
+        <div class="course-card-body">
+          <span class="course-tag">Metodologia completa</span>
+          <h3>Curso de StrategyQuant</h3>
+          <p>La metodologia completa para desarrollar, validar y gestionar un portafolio de estrategias automatizadas, sin necesidad de programar.</p>
+          <a href="https://www.thehubtrader.com/cursos" target="_blank" class="course-link">Ver curso &rarr;</a>
+        </div>
+      </div>
+
+      <div class="course-card">
+        <div class="course-card-header">
+          <div class="course-platform-label">Python</div>
+        </div>
+        <div class="course-card-body">
+          <span class="course-tag">Nivel avanzado</span>
+          <h3>Curso de Trading Algoritmico con Python</h3>
+          <p>Para traders, analistas y desarrolladores que buscan precision, escalabilidad y control total sobre sus sistemas de trading.</p>
+          <a href="https://www.thehubtrader.com/cursos" target="_blank" class="course-link">Ver curso &rarr;</a>
+        </div>
+      </div>
+
+    </div>
+    <p class="courses-note">
+      Todos los cursos incluyen certificado universitario y acceso de por vida a la plataforma.
+    </p>
   </div>
 </section>
 
